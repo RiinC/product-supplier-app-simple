@@ -1,0 +1,138 @@
+<%- include('../partials/header', { title: 'Admin Dashboard - Product Supplier App' , user: user }) %>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2>Admin Dashboard</h2>
+                <p class="text-muted">Manage your application data and sample content.</p>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Users</h5>
+                        <h2 class="card-text">
+                            <%= stats.users %>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Suppliers</h5>
+                        <h2 class="card-text">
+                            <%= stats.suppliers %>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <h5 class="card-title">Products</h5>
+                        <h2 class="card-text">
+                            <%= stats.products %>
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Sample Data Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Load sample data to populate your application with test content.</p>
+                        <button id="seedData" class="btn btn-success">Load Sample Data</button>
+                        <button id="clearData" class="btn btn-danger">Clear All Data</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Quick access to application features.</p>
+                        <a href="/" class="btn btn-primary">View Home</a>
+                        <a href="/products" class="btn btn-info">Manage Products</a>
+                        <a href="/suppliers" class="btn btn-warning">Manage Suppliers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h6>Sample Data Includes:</h6>
+                    <ul class="mb-0">
+                        <li><strong>3 Users:</strong> johnsmith, lisawong, marco.rossi</li>
+                        <li><strong>3 Suppliers:</strong> GlobalTech Solutions, Nova Electronics, Alpine Traders</li>
+                        <li><strong>5 Products:</strong> Wireless Mouse, Mechanical Keyboard, 4K Monitor, etc.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('seedData').addEventListener('click', async function () {
+            if (confirm('This will replace all existing data with sample data. Continue?')) {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading...';
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('/admin/seed', { method: 'POST' });
+                    const result = await response.json();
+                    if (result.success) {
+                        alert('Sample data loaded successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + result.message);
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }
+                } catch (error) {
+                    alert('Error loading sample data: ' + error.message);
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }
+            }
+        });
+
+        document.getElementById('clearData').addEventListener('click', async function () {
+            if (confirm('This will delete ALL data. Are you sure?')) {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Clearing...';
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('/admin/clear', { method: 'POST' });
+                    const result = await response.json();
+                    if (result.success) {
+                        alert('All data cleared successfully!');
+                        location.reload();
+                    } else {
+                        alert('Error: ' + result.message);
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }
+                } catch (error) {
+                    alert('Error clearing data: ' + error.message);
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }
+            }
+        });
+    </script>
+
+    <%- include('../partials/footer') %>

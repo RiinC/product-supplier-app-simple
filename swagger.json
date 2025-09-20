@@ -1,0 +1,199 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Product-Supplier App API",
+        "version": "1.0.0",
+        "description": "API documentation for Product-Supplier App"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000"
+        }
+    ],
+    "paths": {
+        "/auth/register": {
+            "post": {
+                "summary": "Register a new user",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "username",
+                                    "password",
+                                    "email",
+                                    "phone"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect to login on success"
+                    }
+                }
+            }
+        },
+        "/auth/login": {
+            "post": {
+                "summary": "Login a user",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "username",
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect to home on success"
+                    }
+                }
+            }
+        },
+        "/auth/forgot": {
+            "post": {
+                "summary": "Forgot password",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "newPassword": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "username",
+                                    "email",
+                                    "newPassword"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "302": {
+                        "description": "Redirect to login on success"
+                    }
+                }
+            }
+        },
+        "/suppliers": {
+            "get": {
+                "summary": "List all suppliers",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a supplier",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to suppliers list"
+                    }
+                }
+            }
+        },
+        "/suppliers/{id}": {
+            "post": {
+                "summary": "Update a supplier",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to suppliers list"
+                    }
+                }
+            }
+        },
+        "/suppliers/{id}/delete": {
+            "post": {
+                "summary": "Delete a supplier",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to suppliers list"
+                    }
+                }
+            }
+        },
+        "/products": {
+            "get": {
+                "summary": "List all products",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a product",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to products list"
+                    }
+                }
+            }
+        },
+        "/products/{id}": {
+            "post": {
+                "summary": "Update a product",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to products list"
+                    }
+                }
+            }
+        },
+        "/products/{id}/delete": {
+            "post": {
+                "summary": "Delete a product",
+                "responses": {
+                    "302": {
+                        "description": "Redirect to products list"
+                    }
+                }
+            }
+        }
+    }
+}

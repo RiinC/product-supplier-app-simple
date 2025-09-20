@@ -1,0 +1,75 @@
+<%- include('../partials/header', { title: (product._id ? 'Edit' : 'Add' ) + ' Product - Product Supplier App' , user:
+    user }) %>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">
+                            <%= product._id ? 'Edit' : 'Add' %> Product
+                        </h2>
+
+                        <% if (typeof error !=='undefined' && error) { %>
+                            <div class="alert alert-danger">
+                                <%= error %>
+                            </div>
+                            <% } %>
+
+                                <form method="POST"
+                                    action="<%= product._id ? '/products/' + product._id : '/products' %>"
+                                    class="needs-validation" novalidate>
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" id="name" name="name"
+                                            value="<%= product.name || '' %>" required maxlength="100">
+                                        <div class="invalid-feedback">
+                                            Please provide a product name (max 100 characters).
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="price" class="form-label">Price</label>
+                                        <input type="number" class="form-control" id="price" name="price"
+                                            value="<%= product.price || '' %>" required min="0" step="0.01">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid price (must be positive).
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="quantity" class="form-label">Quantity</label>
+                                        <input type="number" class="form-control" id="quantity" name="quantity"
+                                            value="<%= product.quantity || '' %>" required min="0">
+                                        <div class="invalid-feedback">
+                                            Please provide a valid quantity (must be non-negative).
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="supplier" class="form-label">Supplier</label>
+                                        <select class="form-select" id="supplier" name="supplier" required>
+                                            <option value="">Select a supplier</option>
+                                            <% suppliers.forEach(supplier=> { %>
+                                                <option value="<%= supplier._id %>" <%=product.supplier &&
+                                                    product.supplier.toString()===supplier._id.toString() ? 'selected'
+                                                    : '' %>>
+                                                    <%= supplier.name %>
+                                                </option>
+                                                <% }) %>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select a supplier.
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <%= product._id ? 'Update' : 'Create' %> Product
+                                        </button>
+                                        <a href="/products" class="btn btn-secondary">Cancel</a>
+                                    </div>
+                                </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

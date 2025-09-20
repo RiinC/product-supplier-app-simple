@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: 'Home - Product Supplier App' , user: user }) %>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2>Product List</h2>
+                <form class="row g-3 mb-4" method="GET" action="/">
+                    <div class="col-md-4">
+                        <label for="supplier" class="form-label">Filter by Supplier</label>
+                        <select class="form-select" id="supplier" name="supplier">
+                            <option value="">All Suppliers</option>
+                            <% suppliers.forEach(s=> { %>
+                                <option value="<%= s._id %>" <%=selectedSupplier==s._id ? 'selected' : '' %>><%= s.name
+                                        %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="search" class="form-label">Search by Product Name</label>
+                        <input type="text" class="form-control" id="search" name="search" value="<%= search %>">
+                    </div>
+                    <div class="col-md-4 align-self-end">
+                        <button type="submit" class="btn btn-primary">Filter/Search</button>
+                    </div>
+                </form>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Supplier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% products.forEach(product=> { %>
+                                <tr>
+                                    <td>
+                                        <%= product.name %>
+                                    </td>
+                                    <td>$<%= product.price %>
+                                    </td>
+                                    <td>
+                                        <%= product.quantity %>
+                                    </td>
+                                    <td>
+                                        <%= product.supplier ? product.supplier.name : 'N/A' %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
